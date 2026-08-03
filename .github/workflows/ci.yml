@@ -9,29 +9,21 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - environment-file: environment-py38.yml
-            build-name: "python 3.8.16, tf 2.6.2, rdkit 2021.09.1"
-          - environment-file: environment-py39.yml
-            build-name: "python 3.9.16, tf 2.9.1, rdkit 2022.09.1"
-          - environment-file: environment.yml
-            build-name: "python 3.10, tf 2.9.*, rdkit latest"
+    name: Python 3.9 / deepnps.yml
+    runs-on: ubuntu-22.04
     defaults:
       run:
         shell: bash -l {0}
-    name: ${{ matrix.build-name }}
     steps:
-    - uses: actions/checkout@v3
-    - uses: conda-incubator/setup-miniconda@v2
+    - uses: actions/checkout@v4
+    - uses: conda-incubator/setup-miniconda@v3
       with:
-        mamba-version: "*"
+        miniforge-version: latest
+        activate-environment: deepnps
+        environment-file: deepnps.yml
         channels: conda-forge,defaults
-        channel-priority: true
-        environment-file: ${{ matrix.environment-file }}
+        channel-priority: strict
+        auto-activate-base: false
     - name: Install dev dependencies
       run: |
         python -m pip install .
