@@ -7,8 +7,8 @@ import sys
 _LEGACY_PACKAGE_NAME = "molecule" + "_generation"
 sys.modules.setdefault(_LEGACY_PACKAGE_NAME, sys.modules[__name__])
 
-from deepnps.version import __version__
-from deepnps.wrapper import (
+from deepnps.version import __version__  # noqa: E402
+from deepnps.wrapper import (  # noqa: E402
     ModelWrapper,
     VaeWrapper,
     GeneratorWrapper,
