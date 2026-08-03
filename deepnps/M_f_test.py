@@ -1,7 +1,6 @@
 import gzip
 import pickle
 import csv
-from pathlib import Path
 
 
 def extract_motifs_to_csv(metadata_path, output_csv_path):
