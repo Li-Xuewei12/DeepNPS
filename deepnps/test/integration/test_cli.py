@@ -22,9 +22,7 @@ def pretrained_checkpoint_dir() -> Path:
 
 
 def run_cli(args: List[str]) -> str:
-    return subprocess.run(
-        ["deepnps"] + args, stdout=subprocess.PIPE, check=True, text=True
-    ).stdout
+    return subprocess.run(["deepnps"] + args, stdout=subprocess.PIPE, check=True, text=True).stdout
 
 
 def test_encode(pretrained_checkpoint_dir: Path, test_smiles_path: Path) -> None:

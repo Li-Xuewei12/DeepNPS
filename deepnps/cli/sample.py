@@ -17,7 +17,7 @@ def print_samples(
     unique: bool = False,
     unique_batch_size: int = None,
     max_sampling_attempts: int = None,
-    **model_kwargs
+    **model_kwargs,
 ) -> None:
     with load_model_from_directory(model_dir, **model_kwargs) as model:
         if unique:
