@@ -1,6 +1,0 @@
-﻿File_Name,Total_SMILES,Sampled_SMILES,Valid_SMILES,Jensen_Shannon_Distance,Average_Tanimoto_Similarity,Mean_NN_Tanimoto,Descriptor_Average_Distance,Mean_NN_Descriptor_Distance,Sampling_Seed
-M-128-copy-test.csv,50000,500,500,0.181963,0.159962,0.66377,5.928672,6.169402,1043
-M-128_BFSOrderRandom-copy.csv,50000,500,500,0.185211,0.160724,0.642767,6.138547,7.383107,1044
-M-128_CanonicalOrder-copy.csv,50000,500,500,0.1688,0.16317,0.679267,0.516512,3.90091,1045
-M-128_LoopClosingOrder-copy.csv,50000,500,500,0.179,0.159939,0.659559,11.668508,4.212418,1046
-M-128_RandomOrder-copy.csv,16384,500,500,0.184318,0.165216,0.680384,1.861482,3.938589,1047

@@ -1,9 +1,0 @@
-1-Aminoindan	NC1CCc2ccccc21
-2-AI	NC1Cc2ccccc2C1
-MMAI	COc1cc2c(cc1C)CC(N)C2
-MDMAI	CNC1Cc2cc3c(cc2C1)OCO3
-MEAI	COc1ccc2c(c1)CC(N)C2
-4,5-MDAI-(4,5-Methylenedioxy-2-aminoindane)	NC1Cc2ccc3c(c2C1)OCO3
-MDAI	NC1Cc2cc3c(cc2C1)OCO3
-5-IAI	NC1Cc2ccc(I)cc2C1
-N-methyl-2AI	CNC1Cc2ccccc2C1

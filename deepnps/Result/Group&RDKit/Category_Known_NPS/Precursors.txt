@@ -1,6 +1,0 @@
-Methamphetamine-Methyl-Carbamate	COC(=O)N(C)C(C)Cc1ccccc1
-N-Moc-MDMA	COC(=O)N(C)C(C)Cc1ccc2c(c1)OCO2
-MDP2P-glycidate	COC(=O)C1(C)OC1c1ccc2c(c1)OCO2
-MAPA	COC(=O)C(C(C)=O)c1ccccc1
-APAAN	CC(=O)C(C#N)c1ccccc1
-4'-Methylpropiophenone	CCC(=O)c1ccc(C)cc1
