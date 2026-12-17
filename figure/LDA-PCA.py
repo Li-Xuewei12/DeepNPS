@@ -13,9 +13,6 @@ import argparse
 from pathlib import Path
 
 import matplotlib
-
-matplotlib.use("Agg")
-
 import matplotlib.pyplot as plt
 from matplotlib.patches import ConnectionPatch
 import numpy as np
@@ -52,22 +49,28 @@ def fit_projection(workbook):
     pc1 = pca.fit_transform(residual).ravel()
 
     # Fig. S10e puts high-score points on the left. S10d shows the fitted LDA coefficients.
-    points = pd.DataFrame({
-        "Point_ID": np.arange(1, len(balanced) + 1),
-        "Input_Row": balanced["Input_Row"],
-        "SMILES": balanced["smiles"],
-        TARGET: balanced[TARGET],
-        "LDA_x": -lda_scores.ravel(),
-        "PCA_y": pc1,
-    })
-    weights = pd.DataFrame({
-        "Feature": features,
-        "LDA_Weight": lda.coef_[0],
-        "PCA_Residual_Weight": pca.components_[0],
-    })
+    points = pd.DataFrame(
+        {
+            "Point_ID": np.arange(1, len(balanced) + 1),
+            "Input_Row": balanced["Input_Row"],
+            "SMILES": balanced["smiles"],
+            TARGET: balanced[TARGET],
+            "LDA_x": -lda_scores.ravel(),
+            "PCA_y": pc1,
+        }
+    )
+    weights = pd.DataFrame(
+        {
+            "Feature": features,
+            "LDA_Weight": lda.coef_[0],
+            "PCA_Residual_Weight": pca.components_[0],
+        }
+    )
     print(f"{len(complete)} complete of {len(data)} input rows, {len(features)} descriptors")
     print(f"{len(low)} low-score and {len(high)} high-score rows before sampling")
-    print(f"{len(points)} balanced points, residual PC1 variance {pca.explained_variance_ratio_[0]:.2%}")
+    print(
+        f"{len(points)} balanced points, residual PC1 variance {pca.explained_variance_ratio_[0]:.2%}"
+    )
     return points, weights
 
 
@@ -88,8 +91,17 @@ def plot_projection(points, weights, output_dir):
 
     scatter = fig.add_subplot(layout[1, 0])
     artist = scatter.scatter(
-        points["LDA_x"], points["PCA_y"], c=points[TARGET], cmap="RdYlBu_r",
-        vmin=0, vmax=1, alpha=0.7, s=26, edgecolors="white", linewidths=0.4, zorder=2,
+        points["LDA_x"],
+        points["PCA_y"],
+        c=points[TARGET],
+        cmap="RdYlBu_r",
+        vmin=0,
+        vmax=1,
+        alpha=0.7,
+        s=26,
+        edgecolors="white",
+        linewidths=0.4,
+        zorder=2,
     )
     fig.colorbar(artist, ax=scatter, label="Predicted Neurotoxicity score", pad=0.03)
     scatter.axvline(0, color="0.65", linestyle="--", linewidth=0.9)
@@ -109,8 +121,15 @@ def plot_projection(points, weights, output_dir):
         panel.set_axis_off()
         panel.set_title(f"Point {point_id}  ·  {point[TARGET]:.3f}", fontsize=8)
         connector = ConnectionPatch(
-            xyA=xy, coordsA=scatter.transData, xyB=(0, 0.5), coordsB=panel.transAxes,
-            linestyle=(0, (4, 4)), color="0.45", linewidth=0.5, zorder=1, clip_on=False,
+            xyA=xy,
+            coordsA=scatter.transData,
+            xyB=(0, 0.5),
+            coordsB=panel.transAxes,
+            linestyle=(0, (4, 4)),
+            color="0.45",
+            linewidth=0.5,
+            zorder=1,
+            clip_on=False,
         )
         connector.set_in_layout(False)
         fig.add_artist(connector)
@@ -121,10 +140,15 @@ def plot_projection(points, weights, output_dir):
 
 
 def main():
+    matplotlib.use("Agg")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("workbook", type=Path, help="Path to Extended Data 3.xlsx")
-    parser.add_argument("--output-dir", type=Path, default=Path("fig-s10"),
-                        help="Directory for the figure and numeric exports")
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=Path("fig-s10"),
+        help="Directory for the figure and numeric exports",
+    )
     args = parser.parse_args()
 
     points, weights = fit_projection(args.workbook)
